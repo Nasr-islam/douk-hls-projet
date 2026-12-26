@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecteur HLS</title>
+  <style>
+    body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    video { width: 100%; max-width: 1000px; height: auto; }
+  </style>
+</head>
+<body>
+
+  <video id="video" controls autoplay muted></video>
+
+  <!-- Chargement de HLS.js -->
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    const video = document.getElementById('video');
+    // Remplacez cette URL par votre flux .m3u8 légal (ici un flux de test officiel)
+    const videoSrc = 'https://mux.dev';
+
+    if (Hls.isSupported()) {
+      const hls = new Hls();
+      hls.loadSource(videoSrc);
+      hls.attachMedia(video);
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      // Support natif pour Safari / iOS
+      video.src = videoSrc;
+    }
+  </script>
+
+</body>
+</html>
